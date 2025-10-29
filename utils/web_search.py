@@ -2,9 +2,7 @@ from langchain_community.tools.tavily_search import TavilySearchResults
 import streamlit as st
 
 def get_web_search_tool(api_key: str):
-    """
-    Initializes and returns the Tavily web search tool.
-    """
+    
     if not api_key:
         st.warning("Tavily API key is not set. Web search will be disabled.")
         return None

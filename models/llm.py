@@ -1,4 +1,4 @@
-from langchain_openai import ChatOpenAI  # <-- THE FIX: Import from langchain_openai
+from langchain_openai import ChatOpenAI 
 from langchain_google_genai import ChatGoogleGenerativeAI
 import streamlit as st
 
@@ -10,11 +10,11 @@ def get_llm_provider(provider_name: str, api_key: str, model_name: str = None):
         if provider_name == "OpenRouter (Llama 4)":
             model = model_name or "meta-llama/llama-4-maverick:free"
             
-            # This is the correct way to use OpenRouter with LangChain:
+        
             return ChatOpenAI(
                 model=model,
                 api_key=api_key,
-                base_url="https://openrouter.ai/api/v1", # <-- Point to OpenRouter
+                base_url="https://openrouter.ai/api/v1", 
                 temperature=0.2
             )
             

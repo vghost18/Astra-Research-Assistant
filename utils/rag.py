@@ -2,12 +2,12 @@ import streamlit as st
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
-from models.embeddings import get_embedding_model # <-- Simplified import
+from models.embeddings import get_embedding_model 
 import tempfile
 import os
 
 @st.cache_resource(show_spinner="Processing documents...")
-def process_uploaded_files(_uploaded_files): # <-- No API key needed
+def process_uploaded_files(_uploaded_files): 
     """
     Processes uploaded PDF files, splits them, creates embeddings
     using a free, local Hugging Face model.
@@ -38,7 +38,7 @@ def process_uploaded_files(_uploaded_files): # <-- No API key needed
             st.warning("Could not split documents into chunks.")
             return None
 
-        # Simplified, robust logic:
+    
         st.info("Using free HuggingFace embeddings (runs locally on your CPU).")
         embedding_model = get_embedding_model()
         
